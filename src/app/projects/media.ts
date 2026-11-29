@@ -1,7 +1,7 @@
 import type { ShowcaseImage } from "./showcase";
 
 function screenshot(file: string, alt: string, caption: string, width = 1280, height = 840): ShowcaseImage {
-  return { src: `/projects/showcase/${file}.webp`, alt, caption, width, height };
+  return { src: `${basePath}/projects/showcase/${file}.webp`, alt, caption, width, height };
 }
 
 export const projectMedia = {
@@ -29,3 +29,4 @@ export function getProjectPreview(slug: string) {
   const media: Record<string, ShowcaseImage[] | undefined> = projectMedia;
   return media[slug]?.[0];
 }
+import { basePath } from "../../site";

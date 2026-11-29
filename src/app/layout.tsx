@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { siteUrl } from "../site";
 import "./globals.css";
 
 const title = "Opal Zvieli | Data Science & Engineering Portfolio";
 const description = "Opal Zvieli is a Data Science and Engineering student at the Technion. Explore her academic work in AI, data analytics, data engineering, and product design.";
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: { default: title, template: "%s | Opal Zvieli" },
   description,
-  openGraph: { title, description, type: "website", siteName: "Opal Zvieli" },
+  alternates: { canonical: siteUrl.href },
+  openGraph: { title, description, type: "website", siteName: "Opal Zvieli", url: siteUrl },
   twitter: { card: "summary" },
 };
 

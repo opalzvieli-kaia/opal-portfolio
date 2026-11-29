@@ -2,6 +2,8 @@
 
 Opal Zvieli is a Data Science and Engineering student at the Technion – Israel Institute of Technology. This portfolio presents six academic projects across AI, data analytics, data engineering, and product design.
 
+Public portfolio: [opalzvieli-kaia.github.io/opal-portfolio](https://opalzvieli-kaia.github.io/opal-portfolio/)
+
 ## Features
 
 - Six project pages with category filters and previous and next project navigation.
@@ -26,17 +28,24 @@ npm ci
 npm run dev
 ```
 
-Open [the local portfolio](http://localhost:3000).
+Open [the local portfolio](http://localhost:3000/opal-portfolio/).
 
 ## Production checks
 
 ```sh
 npm run lint
 npm run build
-npm start
 ```
 
-`npm start` serves the production build locally.
+The build exports the static website into `out/`. To preview the export with the same base path used on GitHub Pages, mount it at `/opal-portfolio/` and serve that directory with a static web server. For example, with Python 3:
+
+```sh
+preview_dir=$(mktemp -d)
+ln -s "$PWD/out" "$preview_dir/opal-portfolio"
+python3 -m http.server 3000 --bind 127.0.0.1 --directory "$preview_dir"
+```
+
+Open [the static preview](http://localhost:3000/opal-portfolio/) and stop the server with Ctrl+C.
 
 ## Project files
 
@@ -49,8 +58,12 @@ npm start
 | `src/app/projects/[slug]/page.tsx` | Individual project pages |
 | `public/projects/showcase/` | Public demo screenshots |
 
-## GitHub and Vercel
+## GitHub Pages deployment
 
-On Vercel, import the GitHub repository with the Next.js framework preset. Use the repository root and the default install and build commands. Project demos are hosted independently.
+1. Open the repository’s [Pages settings](https://github.com/opalzvieli-kaia/opal-portfolio/settings/pages).
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open [Deploy portfolio to GitHub Pages](https://github.com/opalzvieli-kaia/opal-portfolio/actions/workflows/pages.yml), select **Run workflow**, choose **main**, and select **Run workflow** again.
 
-Keep the CV and other private source materials in `reference/` or `private/`. Git and Vercel ignore rules exclude those directories, environment files, and common private document and credential formats.
+The workflow builds and deploys `out/` on every push to `main`. The portfolio uses the `/opal-portfolio` base path and exports all six project pages as directory indexes.
+
+Keep the CV and other private source materials in `reference/` or `private/`. Git ignores those directories, environment files, and common private document and credential formats. The deployment artifact contains only the static export.

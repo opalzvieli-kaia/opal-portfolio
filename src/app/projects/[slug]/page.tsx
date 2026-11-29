@@ -4,12 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { siteUrl } from "../../../site";
 import { ProjectArtwork } from "../artwork";
 import { CaseStudyContent, ProjectActions } from "../case-study";
 import { caseStudies } from "../case-studies";
 import { projects } from "../data";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
@@ -21,11 +24,13 @@ async function getProject(params: ProjectPageProps["params"]) {
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
-  const { title, summary } = await getProject(params);
+  const { title, summary, slug } = await getProject(params);
+  const url = new URL(`projects/${slug}/`, siteUrl);
   return {
     title,
     description: summary,
-    openGraph: { title: `${title} | Opal Zvieli`, description: summary, type: "article" },
+    alternates: { canonical: url.href },
+    openGraph: { title: `${title} | Opal Zvieli`, description: summary, type: "article", url },
   };
 }
 
