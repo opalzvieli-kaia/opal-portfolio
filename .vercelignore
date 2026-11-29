@@ -1,0 +1,15 @@
+reference/
+private/
+*.pdf
+*.docx
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+.netrc
+.npmrc
+.aws/
+.ssh/
